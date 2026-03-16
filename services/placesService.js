@@ -10,7 +10,7 @@ async function searchPlaces(destination, type = 'tourist_attraction') {
   }
 
   const cacheKey = { destination, type };
-  const cached = getCached('places', cacheKey);
+  const cached = await getCached('places', cacheKey);
   if (cached) return cached;
 
   try {
@@ -34,7 +34,7 @@ async function searchPlaces(destination, type = 'tourist_attraction') {
     }));
 
     const result = { available: true, places };
-    setCache('places', cacheKey, result, 86400);
+    await setCache('places', cacheKey, result, 86400);
     return result;
   } catch (err) {
     console.error('[PlacesService]', err.message);

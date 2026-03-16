@@ -12,7 +12,7 @@ async function searchActivities(destination) {
   }
 
   const cacheKey = { destination };
-  const cached = getCached('viator', cacheKey);
+  const cached = await getCached('viator', cacheKey);
   if (cached) return cached;
 
   try {
@@ -52,7 +52,7 @@ async function searchActivities(destination) {
     }));
 
     const result = { available: true, activities };
-    setCache('viator', cacheKey, result, 1800);
+    await setCache('viator', cacheKey, result, 1800);
     return result;
   } catch (err) {
     if (err.response?.status === 401 || err.response?.status === 403) {

@@ -8,7 +8,7 @@ async function getWeatherForecast(destination, startDate, days = 7) {
   }
 
   const cacheKey = { destination, startDate };
-  const cached = getCached('weather', cacheKey);
+  const cached = await getCached('weather', cacheKey);
   if (cached) return cached;
 
   try {
@@ -67,7 +67,7 @@ async function getWeatherForecast(destination, startDate, days = 7) {
     }
 
     const result = { available: true, forecast };
-    setCache('weather', cacheKey, result, 3600);
+    await setCache('weather', cacheKey, result, 3600);
     return result;
   } catch (err) {
     console.error('[WeatherService]', err.message);

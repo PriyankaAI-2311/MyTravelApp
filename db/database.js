@@ -1,25 +1,13 @@
-const fs = require('fs');
-const path = require('path');
+const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
 
-const DB_PATH = path.join(__dirname, '..', 'travel-data.json');
-
-function loadData() {
-  if (!fs.existsSync(DB_PATH)) return { itineraries: [], cache: {} };
-  try {
-    return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
-  } catch {
-    return { itineraries: [], cache: {} };
-  }
-}
-
-function saveData(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
-}
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY
+);
 
 function initDb() {
-  if (!fs.existsSync(DB_PATH)) saveData({ itineraries: [], cache: {} });
-  console.log('Data store initialized at', DB_PATH);
+  console.log('Supabase client initialized:', process.env.SUPABASE_URL);
 }
 
 function sortObject(obj) {
@@ -37,58 +25,72 @@ function cacheKey(service, params) {
     .digest('hex');
 }
 
-function getCached(service, params) {
-  const data = loadData();
+async function getCached(service, params) {
   const key = cacheKey(service, params);
-  const entry = data.cache[key];
-  if (!entry) return null;
+  const { data, error } = await supabase
+    .from('api_cache')
+    .select('data_json, cached_at, ttl_seconds')
+    .eq('cache_key', key)
+    .single();
 
-  if (Date.now() - new Date(entry.cachedAt).getTime() > entry.ttlSeconds * 1000) {
-    delete data.cache[key];
-    saveData(data);
+  if (error || !data) return null;
+
+  const age = Date.now() - new Date(data.cached_at).getTime();
+  if (age > data.ttl_seconds * 1000) {
+    await supabase.from('api_cache').delete().eq('cache_key', key);
     return null;
   }
-  return entry.data;
+
+  return data.data_json;
 }
 
-function setCache(service, params, cacheData, ttlSeconds = 3600) {
-  const data = loadData();
+async function setCache(service, params, cacheData, ttlSeconds = 3600) {
   const key = cacheKey(service, params);
-  data.cache[key] = { service, data: cacheData, cachedAt: new Date().toISOString(), ttlSeconds };
-  saveData(data);
-}
-
-function saveItinerary(destination, startDate, duration, responseJson) {
-  const data = loadData();
-  const id = data.itineraries.length > 0
-    ? Math.max(...data.itineraries.map(i => i.id)) + 1
-    : 1;
-  data.itineraries.push({
-    id,
-    destination,
-    start_date: startDate,
-    duration,
-    created_at: new Date().toISOString(),
-    response_json: responseJson
+  await supabase.from('api_cache').upsert({
+    cache_key: key,
+    service,
+    data_json: cacheData,
+    cached_at: new Date().toISOString(),
+    ttl_seconds: ttlSeconds
   });
-  saveData(data);
-  return id;
 }
 
-function getItinerary(id) {
-  const data = loadData();
-  return data.itineraries.find(i => i.id === id) || null;
+async function saveItinerary(destination, startDate, duration, responseJson) {
+  const { data, error } = await supabase
+    .from('itineraries')
+    .insert({
+      destination,
+      start_date: startDate,
+      duration,
+      response_json: responseJson
+    })
+    .select('id')
+    .single();
+
+  if (error) throw error;
+  return data.id;
 }
 
-function listItineraries(limit = 20) {
-  const data = loadData();
-  return data.itineraries
-    .slice()
-    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-    .slice(0, limit)
-    .map(({ id, destination, start_date, duration, created_at }) => ({
-      id, destination, start_date, duration, created_at
-    }));
+async function getItinerary(id) {
+  const { data, error } = await supabase
+    .from('itineraries')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (error || !data) return null;
+  return data;
+}
+
+async function listItineraries(limit = 20) {
+  const { data, error } = await supabase
+    .from('itineraries')
+    .select('id, destination, start_date, duration, created_at')
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+  return data || [];
 }
 
 module.exports = { initDb, getCached, setCache, saveItinerary, getItinerary, listItineraries };

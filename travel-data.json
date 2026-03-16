@@ -1,4 +1,161 @@
 {
   "itineraries": [],
-  "cache": {}
+  "cache": {
+    "04ce6ecbba66ca4a52a67a237ec4438f2fc38626dfd1c9c4af9ae19d59bfb44f": {
+      "service": "places",
+      "data": {
+        "available": true,
+        "places": []
+      },
+      "cachedAt": "2026-03-15T07:01:07.796Z",
+      "ttlSeconds": 86400
+    },
+    "d09824025e308d7fd8b90945748ebb66e1462f90f80754c339af5c49c23b9149": {
+      "service": "wikipedia",
+      "data": {
+        "title": "Paris",
+        "extract": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), and a metropolitan population of 13.2 million as of January 2026. Located on the river Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Nicknamed the \"City of Light\", partly because of its role in the Age of Enlightenment, Paris has been one of the world's major centres of finance, diplomacy, commerce, culture, fashion, and gastronomy since the 17th century.",
+        "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/330px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+        "contentUrl": "https://en.wikipedia.org/wiki/Paris"
+      },
+      "cachedAt": "2026-03-15T07:01:08.058Z",
+      "ttlSeconds": 86400
+    },
+    "4640ed3d4a05f2444d28dc8931f2cca7fb99fadef3977a5410c9cc02951452e7": {
+      "service": "youtube",
+      "data": {
+        "available": true,
+        "vlogs": [
+          {
+            "videoId": "OJ6yd5mmuAU",
+            "title": "20 Things I Wish I Knew Before Visiting Paris 🇫🇷",
+            "channelTitle": "Destination Well Known",
+            "thumbnailUrl": "https://i.ytimg.com/vi/OJ6yd5mmuAU/mqdefault.jpg",
+            "publishedAt": "2024-11-07T16:09:16Z",
+            "viewCount": "580580"
+          },
+          {
+            "videoId": "TfI9nEKdGfg",
+            "title": "48 Hours in Paris: What to Do &amp; Not to Do (by a Local)!",
+            "channelTitle": "Lucile",
+            "thumbnailUrl": "https://i.ytimg.com/vi/TfI9nEKdGfg/mqdefault.jpg",
+            "publishedAt": "2024-03-13T18:11:58Z",
+            "viewCount": "816990"
+          },
+          {
+            "videoId": "meHl1JrFJnQ",
+            "title": "The ESSENTIAL First Timers Guide to Paris (3-Day Itinerary)",
+            "channelTitle": "Les Frenchies",
+            "thumbnailUrl": "https://i.ytimg.com/vi/meHl1JrFJnQ/mqdefault.jpg",
+            "publishedAt": "2024-02-23T23:15:04Z",
+            "viewCount": "585615"
+          },
+          {
+            "videoId": "6asqNtwpmWw",
+            "title": "paris vlog ♡ girly tea cafes, shopping, princess meet-up, angelic pretty store, cute looks",
+            "channelTitle": "sabrina lilliane",
+            "thumbnailUrl": "https://i.ytimg.com/vi/6asqNtwpmWw/mqdefault.jpg",
+            "publishedAt": "2025-12-23T19:34:31Z",
+            "viewCount": "58836"
+          },
+          {
+            "videoId": "3b7Fch6qUaE",
+            "title": "PARIS TRAVEL VLOG *a solo day in Paris* shopping, cafe&#39;s, eiffle tower, &amp; more!",
+            "channelTitle": "Kyla Nicole",
+            "thumbnailUrl": "https://i.ytimg.com/vi/3b7Fch6qUaE/mqdefault.jpg",
+            "publishedAt": "2026-03-14T14:42:43Z",
+            "viewCount": "359"
+          },
+          {
+            "videoId": "GLKPfHVdYSU",
+            "title": "Paris According to Locals | What to Do, See &amp; Eat in Paris 🇫🇷 (2026 Travel Guide)",
+            "channelTitle": "The Tour Guy",
+            "thumbnailUrl": "https://i.ytimg.com/vi/GLKPfHVdYSU/mqdefault.jpg",
+            "publishedAt": "2025-05-30T14:30:11Z",
+            "viewCount": "88703"
+          }
+        ]
+      },
+      "cachedAt": "2026-03-15T07:01:08.365Z",
+      "ttlSeconds": 86400
+    },
+    "eedf70ab5781f6e468b1a101ea6d043a0d4ffa1ba15eea0eede88e6886af9c9c": {
+      "service": "wikipedia",
+      "data": {
+        "title": "Paris",
+        "extract": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), and a metropolitan population of 13.2 million as of January 2026. Located on the river Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Nicknamed the \"City of Light\", partly because of its role in the Age of Enlightenment, Paris has been one of the world's major centres of finance, diplomacy, commerce, culture, fashion, and gastronomy since the 17th century.",
+        "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/330px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+        "contentUrl": "https://en.wikipedia.org/wiki/Paris"
+      },
+      "cachedAt": "2026-03-15T07:17:43.934Z",
+      "ttlSeconds": 86400
+    },
+    "9e427ffdefe5682d1e2856aebcc53f6149e9ff0e92a5bde7ccc24f1e70ec2940": {
+      "service": "places",
+      "data": {
+        "available": true,
+        "places": []
+      },
+      "cachedAt": "2026-03-15T07:17:43.950Z",
+      "ttlSeconds": 86400
+    },
+    "05c59d38b83c5ebf198dfbb834705b48c6cd7d68110529ae7bff6a3b983914b7": {
+      "service": "youtube",
+      "data": {
+        "available": true,
+        "vlogs": [
+          {
+            "videoId": "OJ6yd5mmuAU",
+            "title": "20 Things I Wish I Knew Before Visiting Paris 🇫🇷",
+            "channelTitle": "Destination Well Known",
+            "thumbnailUrl": "https://i.ytimg.com/vi/OJ6yd5mmuAU/mqdefault.jpg",
+            "publishedAt": "2024-11-07T16:09:16Z",
+            "viewCount": "580580"
+          },
+          {
+            "videoId": "TfI9nEKdGfg",
+            "title": "48 Hours in Paris: What to Do &amp; Not to Do (by a Local)!",
+            "channelTitle": "Lucile",
+            "thumbnailUrl": "https://i.ytimg.com/vi/TfI9nEKdGfg/mqdefault.jpg",
+            "publishedAt": "2024-03-13T18:11:58Z",
+            "viewCount": "816990"
+          },
+          {
+            "videoId": "meHl1JrFJnQ",
+            "title": "The ESSENTIAL First Timers Guide to Paris (3-Day Itinerary)",
+            "channelTitle": "Les Frenchies",
+            "thumbnailUrl": "https://i.ytimg.com/vi/meHl1JrFJnQ/mqdefault.jpg",
+            "publishedAt": "2024-02-23T23:15:04Z",
+            "viewCount": "585615"
+          },
+          {
+            "videoId": "FWPZoBvOaKs",
+            "title": "3 days in Paris: Exploring Art, Museums, Food Travel Vlog",
+            "channelTitle": "Lola Ololade",
+            "thumbnailUrl": "https://i.ytimg.com/vi/FWPZoBvOaKs/mqdefault.jpg",
+            "publishedAt": "2023-03-09T16:28:46Z",
+            "viewCount": "13812"
+          },
+          {
+            "videoId": "5sDjOtS6QDE",
+            "title": "Paris Travel Tips That Will Save You Time &amp; Stress",
+            "channelTitle": "Sophie Nadeau",
+            "thumbnailUrl": "https://i.ytimg.com/vi/5sDjOtS6QDE/mqdefault.jpg",
+            "publishedAt": "2025-04-12T16:30:02Z",
+            "viewCount": "201825"
+          },
+          {
+            "videoId": "CzQUvwoARto",
+            "title": "my first time in france 🥖 a few days in paris, french food, eiffel tower, biking &amp; lots of shopping",
+            "channelTitle": "Breanna Quan",
+            "thumbnailUrl": "https://i.ytimg.com/vi/CzQUvwoARto/mqdefault.jpg",
+            "publishedAt": "2025-10-17T16:13:20Z",
+            "viewCount": "834436"
+          }
+        ]
+      },
+      "cachedAt": "2026-03-15T07:17:44.532Z",
+      "ttlSeconds": 86400
+    }
+  }
 }

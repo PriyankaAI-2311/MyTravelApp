@@ -76,7 +76,7 @@ router.post('/plan', validatePlanRequest, async (req, res, next) => {
       serviceWarnings
     };
 
-    const itineraryId = saveItinerary(destination, startDate, duration, payload);
+    const itineraryId = await saveItinerary(destination, startDate, duration, payload);
     payload.itineraryId = itineraryId;
 
     res.json(payload);
@@ -86,17 +86,25 @@ router.post('/plan', validatePlanRequest, async (req, res, next) => {
 });
 
 // GET /api/itinerary
-router.get('/', (req, res) => {
-  res.json(listItineraries(20));
+router.get('/', async (req, res, next) => {
+  try {
+    res.json(await listItineraries(20));
+  } catch (err) {
+    next(err);
+  }
 });
 
 // GET /api/itinerary/:id
-router.get('/:id', (req, res) => {
-  const record = getItinerary(parseInt(req.params.id, 10));
-  if (!record) {
-    return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Itinerary not found' } });
+router.get('/:id', async (req, res, next) => {
+  try {
+    const record = await getItinerary(parseInt(req.params.id, 10));
+    if (!record) {
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Itinerary not found' } });
+    }
+    res.json(record.response_json || record);
+  } catch (err) {
+    next(err);
   }
-  res.json(record.response_json || record);
 });
 
 module.exports = router;

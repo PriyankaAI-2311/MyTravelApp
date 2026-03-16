@@ -10,7 +10,7 @@ async function searchTravelVlogs(destination) {
   }
 
   const cacheKey = { destination };
-  const cached = getCached('youtube', cacheKey);
+  const cached = await getCached('youtube', cacheKey);
   if (cached) return cached;
 
   try {
@@ -53,7 +53,7 @@ async function searchTravelVlogs(destination) {
     }));
 
     const result = { available: true, vlogs };
-    setCache('youtube', cacheKey, result, 86400);
+    await setCache('youtube', cacheKey, result, 86400);
     return result;
   } catch (err) {
     console.error('[YouTubeService]', err.message);

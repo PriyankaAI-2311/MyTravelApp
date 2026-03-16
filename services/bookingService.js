@@ -18,7 +18,7 @@ async function searchHotels(destination, checkIn, checkOut, guests = 2) {
   }
 
   const cacheKey = { destination, checkIn, checkOut, guests };
-  const cached = getCached('booking', cacheKey);
+  const cached = await getCached('booking', cacheKey);
   if (cached) return cached;
 
   const headers = {
@@ -73,7 +73,7 @@ async function searchHotels(destination, checkIn, checkOut, guests = 2) {
     }));
 
     const result = { available: true, hotels };
-    setCache('booking', cacheKey, result, 1800);
+    await setCache('booking', cacheKey, result, 1800);
     return result;
   } catch (err) {
     console.error('[BookingService]', err.message);

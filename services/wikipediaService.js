@@ -3,7 +3,7 @@ const { getCached, setCache } = require('../db/database');
 
 async function getDestinationInfo(destination) {
   const cacheKey = { destination };
-  const cached = getCached('wikipedia', cacheKey);
+  const cached = await getCached('wikipedia', cacheKey);
   if (cached) return cached;
 
   try {
@@ -23,7 +23,7 @@ async function getDestinationInfo(destination) {
       contentUrl: res.data.content_urls ? res.data.content_urls.desktop.page : null
     };
 
-    setCache('wikipedia', cacheKey, result, 86400);
+    await setCache('wikipedia', cacheKey, result, 86400);
     return result;
   } catch (err) {
     console.error('[WikipediaService]', err.message);
